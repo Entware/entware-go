@@ -6,7 +6,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tailscale
 PKG_VERSION:=1.104.4
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_VERSION:=27047635f237d1f3e0b08c0f487674757f30d2f7
@@ -29,7 +29,7 @@ define Package/tailscale/Default
   TITLE:=Private WireGuard networks made easy
   URL:=https://tailscale.com/
   PROVIDES:=tailscale
-  EXTRA_DEPENDS:=ca-bundle, coreutils-nohup
+  EXTRA_DEPENDS:=ca-bundle, coreutils-nohup, daemonize
 endef
 
 define Package/tailscale
