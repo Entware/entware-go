@@ -7,4 +7,7 @@ PREARGS="nohup"
 DESC=$PROCS
 PATH=/opt/sbin:/opt/bin:/opt/usr/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
+# nohup handles SSH logout, but not Ctrl+C in shells without job control.
+[ "$PREARGS" = nohup ] && PREARGS="/opt/bin/daemonize /opt/bin/nohup"
+
 . /opt/etc/init.d/rc.func
